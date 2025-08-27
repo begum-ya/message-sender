@@ -108,13 +108,10 @@ DB_DATABASE=insider
 DB_USERNAME=root
 DB_PASSWORD=root
 
-# Laravel 11'de CACHE_STORE kullanılır (10'da CACHE_DRIVER)
 CACHE_STORE=redis
 QUEUE_CONNECTION=redis
 
-# Redis client: Windows'ta predis pratik
-REDIS_CLIENT=predis
-# (phpredis kullanıyorsanız: REDIS_CLIENT=phpredis ve DLL kurulu olmalı)
+REDIS_CLIENT=phpredis
 REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 REDIS_PASSWORD=null
