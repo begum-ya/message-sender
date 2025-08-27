@@ -123,7 +123,6 @@ MESSAGE_REDIS_NAMESPACE=messages
 MESSAGE_REDIS_TTL=604800
 MESSAGE_PREFER_REDIS_READS=true
 ```
-> `.env`’de **aynı satırda** `#` ile yorum bırakmayın (özellikle `DB_PORT`!).
 
 ### 4) Migrasyon & Seeder
 ```bash
@@ -196,7 +195,8 @@ Proje kökündeki `openapi.yaml` ile:
 openapi: 3.0.3
 info: { title: Message Batch API (DB + Redis), version: 1.0.0 }
 servers: [{ url: http://127.0.0.1:8000 }]
-
+```
+---
 
 ## Testler
 
@@ -265,4 +265,4 @@ php artisan tinker
 
 - **Dispatcher:** `messages:dispatch` → pending kayıtları `0,0,5,5,10,10,...` gecikmelerle `messages` kuyruğuna atar.  
 - **Job:** `SendMessageJob` → `Redis::throttle('messages:send')->allow(2)->every(5)` ile global hız limiti.  
-- **Service:** `MessageService::send()` → içerik uzunluğu kontrolü, gateway çağrısı, DB `sent/failed` işaretleme, Redis’e yazma (hata olsa bile gönderim başarısını bozmamanız önerilir).  
+- **Service:** `MessageService::send()` → içerik uzunluğu kontrolü, gateway çağrısı, DB `sent/failed` işaretleme, Redis’e yazma
