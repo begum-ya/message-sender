@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Message Batch API (DB + Redis)
+  version: 1.0.0
+paths:
+  /api/messages/sent/ids:
+    get:
+      summary: List provider messageId values of sent messages (DB, paginated)
+      parameters:
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: string
+                  count:
+                    type: integer
+                  current_page:
+                    type: integer
+                  per_page:
+                    type: integer
+  /api/messages/sent:
+    get:
+      summary: List full sent message records (DB, paginated)
+      parameters:
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/messages/sent/ids/recent:
+    get:
+      summary: List recent sent messageId values (Redis-first, DB fallback)
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+            maximum: 1000
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: string
+                  count:
+                    type: integer
